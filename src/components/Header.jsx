@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { NavLink } from 'react-router-dom';
 
 export default function Header() {
   const [query, setQuery] = useState('');
@@ -16,9 +17,15 @@ export default function Header() {
         </a>
 
         <nav className="nav">
-          <a href="/" className="nav-item">Главная</a>
-          <a href="/movies" className="nav-item">Фильмы</a>
-          <a href="/about" className="nav-item">О проекте</a>
+          <NavLink to="/" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
+               Главная
+          </NavLink>
+          <NavLink to="/movies" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
+               Фильмы
+           </NavLink>
+          <NavLink to="/about" end className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
+               О нас
+           </NavLink>
         </nav>
 
         <form className="search" onSubmit={handleSubmit}>
